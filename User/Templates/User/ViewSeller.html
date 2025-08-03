@@ -1,0 +1,192 @@
+{% extends 'User/Head.html' %}
+{% block content %}
+<!-- <!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View Seller</title>
+</head>
+
+<body>
+    <a href="{% url 'User:homepage'%}">Home</a>
+    <table border="2">
+        <tr>
+            <td>SNO</td>
+            <td>Name</td>
+            <td>Email</td>
+            <td>Contact</td>
+            <td>Address</td>
+            <td>District</td>
+            <td>Place</td>
+            <td>Logo</td>
+            <td>Action</td>
+        </tr>
+        {% for i in seller %}
+        <tr>
+            <td>{{forloop.counter}}</td>
+            <td>{{i.seller_name}}</td>
+            <td>{{i.seller_email}}</td>
+            <td>{{i.seller_contact}}</td>
+            <td>{{i.seller_address}}</td>
+            <td>{{i.seller_placeid.district.district_name}}</td>
+            <td>{{i.seller_placeid.place_name}}</td>
+            <td><img src="{{i.seller_logo.url}}" width="150" height="150" alt=""></td>
+            <td><a href="{% url 'User:ViewPlant' i.id %}">ViewPlant</a></td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html> -->
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View Seller</title>
+    <style>
+        /* Google Font */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap');
+
+        /* Reset Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        /* Page Background */
+        body {
+            background: #f4f4f4;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        /* Container */
+        .container {
+            background: #ffffff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            width: 90%;
+            max-width: 1200px;
+            text-align: center;
+            overflow-x: auto;
+        }
+
+        h2 {
+            font-family: 'Times New Roman', Times, serif;
+            color: #333;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        /* Table Styling */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: center;
+            border: 1px solid #ddd;
+        }
+
+        th {
+            background: #2d572c;
+            color: white;
+            font-weight: bold;
+        }
+
+        tr:nth-child(even) {
+            background: #f9f9f9;
+        }
+
+        /* Logo Styling */
+        .logo-img {
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        /* View Plant Button */
+        .view-btn {
+            font-family: 'Times New Roman', Times, serif;
+            background: #2d572c;
+            color: white;
+            padding: 8px 12px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s ease;
+            display: inline-block;
+        }
+
+        .view-btn:hover {
+            background: #234d22;
+        }
+
+        /* Home Link */
+        .home-link {
+            font-family: 'Times New Roman', Times, serif;
+            display: inline-block;
+            margin-top: 15px;
+            text-decoration: none;
+            color: #2d572c;
+            font-weight: bold;
+        }
+
+        .home-link:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h2>View Sellers</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>SNO</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Contact</th>
+                    <th>Address</th>
+                    <th>District</th>
+                    <th>Place</th>
+                    <th>Logo</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for i in seller %}
+                <tr>
+                    <td>{{ forloop.counter }}</td>
+                    <td>{{ i.seller_name }}</td>
+                    <td>{{ i.seller_email }}</td>
+                    <td>{{ i.seller_contact }}</td>
+                    <td>{{ i.seller_address }}</td>
+                    <td>{{ i.seller_placeid.district.district_name }}</td>
+                    <td>{{ i.seller_placeid.place_name }}</td>
+                    <td><img src="{{ i.seller_logo.url }}" width="80" height="80" class="logo-img" alt="Seller Logo"></td>
+                    <td><a href="{% url 'User:ViewPlant' i.id %}" class="view-btn">View Plant</a></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <a href="{% url 'User:homepage' %}" class="home-link">Back to Home</a>
+    </div>
+
+</body>
+</html>
+{% endblock content %}

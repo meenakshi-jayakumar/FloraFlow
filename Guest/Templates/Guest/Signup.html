@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <form action="" method="post">
+    {% csrf_token %}
+        <table border="2">
+            <tr>
+                <td align="center"><b>Name</b></td>
+                <td><input type="text" name="txtname" id="" required placeholder="Enter your name" ></td>
+            </tr>
+            <tr>
+                <td align="center"><b>Email</b></td>
+                <td><input type="email" name="txtename" id="" required placeholder="Enter your email"></td>
+            </tr>
+            <tr>
+                <td align="center"><b>Contact</b></td>
+                <td><input type="text" name="txtcname" id="" required placeholder="Enter your contact number"></td>
+            </tr>
+            <tr>
+                <td align="center"><b>Password</b></td>
+                <td><input type="password" name="txtpass" id="" required placeholder="Enter your password"></td>
+            </tr>
+            <tr>
+                <td align="center"><b>Confirm Password</b></td>
+                <td><input type="password" name="txtcpass" id="" required placeholder="Confirm your password"></td>
+            </tr>
+            <tr>
+                <td align="center" colspan="2">
+                    <input type="submit" value="Sign Up">
+                    <input type="submit" value="Cancel">
+                </td>
+            </tr>
+        </table>
+    </form>
+</body>
+</html>

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <form action="" method="post">
+        <table border="2">
+            <tr>
+                <td><b>Sl No.</b></td>
+                <td><b>Plant Name</b></td>
+                <td><b>Price</b></td>
+                <td><b>Details</b></td>
+                <th>Action</th>
+            </tr>
+            {% for i in cart %}
+                <tr>
+                    <td>{{forloop.counter}}</td>
+                    <td>{{i.plant.plant_name}}</td>
+                    <td>{{i.plant.plant_price}}</td>
+                    <td>{{i.plant.plant_details}}</td>
+                    <td><a href="{% url 'User:rating' i.plant.id %}">Rate</a></td>
+                </tr>
+            {% endfor %}
+        </table>
+    </form>
+</body>
+</html>

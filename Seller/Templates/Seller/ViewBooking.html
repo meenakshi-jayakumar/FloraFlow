@@ -1,0 +1,171 @@
+{% extends 'Seller/Head.html' %}
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bookings</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #f5f7fa;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            line-height: 1.6;
+        }
+
+        .booking-container {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .booking-card {
+            background: white;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            padding: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            transition: transform 0.2s ease;
+        }
+
+        .booking-card:hover {
+            transform: translateY(-2px);
+        }
+
+        .booking-header {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #eef2f7;
+            align-items: center;
+        }
+
+        .booking-info {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: #f8fafc;
+            padding: 6px 12px;
+            border-radius: 6px;
+        }
+
+        .status-badge {
+            padding: 6px 12px;
+            border-radius: 16px;
+            font-size: 0.9em;
+            font-weight: 500;
+        }
+
+        .status-completed {
+            background: #e6ffe6;
+            color: #2d862d;
+        }
+
+        .status-pending {
+            background: #fff3e6;
+            color: #cc5200;
+        }
+
+        .status-not-completed {
+            background: #ffe6e6;
+            color: #991f00;
+        }
+
+        .plants-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin-top: 15px;
+            background: #fafbfc;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .plants-table th {
+            background: #e9ecef;
+            padding: 12px 15px;
+            text-align: left;
+            font-weight: 600;
+            color: #495057;
+            border-bottom: 2px solid #dee2e6;
+        }
+
+        .plants-table td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #e9ecef;
+            color: #6c757d;
+        }
+
+        .plants-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .plants-table tr:hover {
+            background: #f1f3f5;
+        }
+    </style>
+</head>
+<body>
+    <div class="booking-container">
+        <form action="" method="post">
+            {% for i in booking %}
+                <div class="booking-card">
+                    <div class="booking-header">
+                        <div class="booking-info">
+                            <b>Sl No:</b> {{forloop.counter}}
+                        </div>
+                        <div class="booking-info">
+                            <b>Date:</b> {{i.booking_date}}
+                        </div>
+                        <div class="booking-info">
+                            <b>Amount:</b> ₹{{i.booking_amount}}
+                        </div>
+                        <span class="status-badge 
+                            {% if i.booking_status == 2 %}status-completed
+                            {% elif i.booking_status == 1 %}status-not-completed
+                            {% else %}status-pending{% endif %}">
+                            {% if i.booking_status == 2 %}
+                                Payment Completed
+                            {% elif i.booking_status == 1 %}
+                                Payment Not Completed
+                            {% elif i.booking_status == 3 %}
+                                Item Delivered
+                            {% else %}
+                                Pending
+                            {% endif %}
+                        </span>
+                    </div>
+
+                    <table class="plants-table">
+                        <tr>
+                            <th>Sl No.</th>
+                            <th>Plant Name</th>
+                            <th>Price</th>
+                            <th>Details</th>
+                        </tr>
+                        {% for cart in i.tbl_cart_set.all %}
+                        <tr>
+                            <td>{{forloop.counter}}</td>
+                            <td>{{cart.plant.plant_name}}</td>
+                            <td>₹{{cart.plant.plant_price}}</td>
+                            <td>{{cart.plant.plant_details}}</td>
+                        </tr>
+                        {% endfor %}
+                    </table>
+                </div>
+                {% empty %}
+                <p>No Bookings Found</p>
+            {% endfor %}
+        </form>
+    </div>
+</body>
+</html>
+{% endblock content %}

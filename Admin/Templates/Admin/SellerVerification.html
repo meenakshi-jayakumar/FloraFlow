@@ -1,0 +1,322 @@
+{% extends 'Admin/Head.html' %}
+{% block content %}
+<!-- <!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View Seller</title>
+</head>
+
+<body>
+    <h3>New Sellers</h3>
+    <table border="2">
+        <tr>
+            <td>SNO</td>
+            <td>Name</td>
+            <td>Email</td>
+            <td>Contact</td>
+            <td>Address</td>
+            <td>District</td>
+            <td>Place</td>
+            <td>Logo</td>
+            <td>Photo</td>
+            <td>Proof</td>
+            <td>Action</td>
+        </tr>
+        {% for i in seller %}
+        <tr>
+            <td>{{forloop.counter}}</td>
+            <td>{{i.seller_name}}</td>
+            <td>{{i.seller_email}}</td>
+            <td>{{i.seller_contact}}</td>
+            <td>{{i.seller_address}}</td>
+            <td>{{i.seller_placeid.district.district_name}}</td>
+            <td>{{i.seller_placeid.place_name}}</td>
+            <td><img src="{{i.seller_logo.url}}" width="150" height="150" alt=""></td>
+            <td><img src="{{i.seller_photo.url}}" width="150" height="150" alt=""></td>
+            <td><a href="{{i.seller_proof.url}}">View Proof</a></td>
+            <td>
+                <a href="{% url 'Admin:accept' i.id %}">Accept</a>
+                <a href="{% url 'Admin:reject' i.id %}">Reject</a>
+            </td>
+            
+        </tr>
+
+        {% endfor %}
+    </table>
+    <h3>Verified Sellers</h3>
+    <table border="2">
+        <tr>
+            <td>SNO</td>
+            <td>Name</td>
+            <td>Email</td>
+            <td>Contact</td>
+            <td>Address</td>
+            <td>District</td>
+            <td>Place</td>
+            <td>Logo</td>
+            <td>Photo</td>
+            <td>Proof</td>
+            <td>Action</td>
+        </tr>
+        {% for i in accepted %}
+        <tr>
+            <td>{{forloop.counter}}</td>
+            <td>{{i.seller_name}}</td>
+            <td>{{i.seller_email}}</td>
+            <td>{{i.seller_contact}}</td>
+            <td>{{i.seller_address}}</td>
+            <td>{{i.seller_placeid.district.district_name}}</td>
+            <td>{{i.seller_placeid.place_name}}</td>
+            <td><img src="{{i.seller_logo.url}}" width="150" height="150" alt=""></td>
+            <td><img src="{{i.seller_photo.url}}" width="150" height="150" alt=""></td>
+            <td><a href="{{i.seller_proof.url}}">View Proof</a></td>
+            <td>
+                <a href="{% url 'Admin:reject' i.id %}">Reject</a>
+            </td>
+            
+        </tr>
+
+        {% endfor %}
+    </table>
+    <h3>Rejected Sellers</h3>
+    <table border="2">
+        <tr>
+            <td>SNO</td>
+            <td>Name</td>
+            <td>Email</td>
+            <td>Contact</td>
+            <td>Address</td>
+            <td>District</td>
+            <td>Place</td>
+            <td>Logo</td>
+            <td>Photo</td>
+            <td>Proof</td>
+            <td>Action</td>
+        </tr>
+        {% for i in rejected %}
+        <tr>
+            <td>{{forloop.counter}}</td>
+            <td>{{i.seller_name}}</td>
+            <td>{{i.seller_email}}</td>
+            <td>{{i.seller_contact}}</td>
+            <td>{{i.seller_address}}</td>
+            <td>{{i.seller_placeid.district.district_name}}</td>
+            <td>{{i.seller_placeid.place_name}}</td>
+            <td><img src="{{i.seller_logo.url}}" width="150" height="150" alt=""></td>
+            <td><img src="{{i.seller_photo.url}}" width="150" height="150" alt=""></td>
+            <td><a href="{{i.seller_proof.url}}">View Proof</a></td>
+            <td>
+                <a href="{% url 'Admin:accept' i.id %}">Accept</a>
+            </td>
+            
+        </tr>
+
+        {% endfor %}
+    </table>
+</body>
+
+</html> -->
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View Seller</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Times New Roman', Times, serif;
+        }
+
+        body {
+            background: #f4f4f4;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            padding: 20px;
+        }
+
+        .container {
+            background: #ffffff;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            width: 95%;
+            max-width: 1700px;
+            text-align: center;
+        }
+
+        h3 {
+            color: #333;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .styled-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            background: #fff;
+        }
+
+        .styled-table th, .styled-table td {
+            padding: 12px;
+            border: 1px solid #ddd;
+            text-align: center;
+        }
+
+        .styled-table th {
+            background: #2d572c;
+            color: #fff;
+            font-weight: bold;
+        }
+
+        .styled-table img {
+            width: 100px;
+            height: 100px;
+            border-radius: 5px;
+        }
+
+        .styled-table a {
+            text-decoration: none;
+            color: #2d572c;
+            font-weight: bold;
+        }
+
+        .styled-table a:hover {
+            text-decoration: underline;
+        }
+
+        .home-link {
+            display: block;
+            margin-bottom: 15px;
+            text-decoration: none;
+            color: #2d572c;
+            font-weight: bold;
+        }
+
+        .home-link:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+    <a href="{% url 'Admin:homepage' %}" class="home-link">Back to Home</a>
+    
+    <div class="container">
+        <h3>New Sellers</h3>
+        <table class="styled-table">
+            <tr>
+                <th>SNO</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Contact</th>
+                <th>Address</th>
+                <th>District</th>
+                <th>Place</th>
+                <th>Logo</th>
+                <th>Photo</th>
+                <th>Proof</th>
+                <th>Action</th>
+            </tr>
+            {% for i in seller %}
+            <tr>
+                <td>{{forloop.counter}}</td>
+                <td>{{i.seller_name}}</td>
+                <td>{{i.seller_email}}</td>
+                <td>{{i.seller_contact}}</td>
+                <td>{{i.seller_address}}</td>
+                <td>{{i.seller_placeid.district.district_name}}</td>
+                <td>{{i.seller_placeid.place_name}}</td>
+                <td><img src="{{i.seller_logo.url}}" alt="Logo"></td>
+                <td><img src="{{i.seller_photo.url}}" alt="Photo"></td>
+                <td><a href="{{i.seller_proof.url}}">View Proof</a></td>
+                <td>
+                    <a href="{% url 'Admin:accept' i.id %}">Accept</a> |
+                    <a href="{% url 'Admin:reject' i.id %}">Reject</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+
+        <h3>Verified Sellers</h3>
+        <table class="styled-table">
+            <tr>
+                <th>SNO</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Contact</th>
+                <th>Address</th>
+                <th>District</th>
+                <th>Place</th>
+                <th>Logo</th>
+                <th>Photo</th>
+                <th>Proof</th>
+                <th>Action</th>
+            </tr>
+            {% for i in accepted %}
+            <tr>
+                <td>{{forloop.counter}}</td>
+                <td>{{i.seller_name}}</td>
+                <td>{{i.seller_email}}</td>
+                <td>{{i.seller_contact}}</td>
+                <td>{{i.seller_address}}</td>
+                <td>{{i.seller_placeid.district.district_name}}</td>
+                <td>{{i.seller_placeid.place_name}}</td>
+                <td><img src="{{i.seller_logo.url}}" alt="Logo"></td>
+                <td><img src="{{i.seller_photo.url}}" alt="Photo"></td>
+                <td><a href="{{i.seller_proof.url}}">View Proof</a></td>
+                <td>
+                    <a href="{% url 'Admin:reject' i.id %}">Reject</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+
+        <h3>Rejected Sellers</h3>
+        <table class="styled-table">
+            <tr>
+                <th>SNO</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Contact</th>
+                <th>Address</th>
+                <th>District</th>
+                <th>Place</th>
+                <th>Logo</th>
+                <th>Photo</th>
+                <th>Proof</th>
+                <th>Action</th>
+            </tr>
+            {% for i in rejected %}
+            <tr>
+                <td>{{forloop.counter}}</td>
+                <td>{{i.seller_name}}</td>
+                <td>{{i.seller_email}}</td>
+                <td>{{i.seller_contact}}</td>
+                <td>{{i.seller_address}}</td>
+                <td>{{i.seller_placeid.district.district_name}}</td>
+                <td>{{i.seller_placeid.place_name}}</td>
+                <td><img src="{{i.seller_logo.url}}" alt="Logo"></td>
+                <td><img src="{{i.seller_photo.url}}" alt="Photo"></td>
+                <td><a href="{{i.seller_proof.url}}">View Proof</a></td>
+                <td>
+                    <a href="{% url 'Admin:accept' i.id %}">Accept</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+</body>
+
+</html>
+{% endblock content %}

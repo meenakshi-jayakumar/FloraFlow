@@ -1,0 +1,159 @@
+{% extends 'User/Head.html' %}
+{% block content %}
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <a href="{% url 'User:homepage'%}">Home</a>
+    <form action="" method="post">
+    <table border="2" align="center">
+        <tr>
+            <td><b>Name</b></td>
+            <td>{{user.user_name}}</td>
+        </tr>
+        <tr>
+            <td><b>Email</b></td>
+            <td>{{user.user_email}}</td>
+        </tr>
+        <tr>
+            <td><b>Address</b></td>
+            <td>{{user.user_address}}</td>
+        </tr>
+        <tr>
+            <td><b>Contact</b></td>
+            <td>{{user.user_contact}}</td>
+        </tr>
+    </table>
+    </form>
+    {% if msg %}
+    <script>
+        alert("{{msg}}")
+        window.location="{% url 'User:myprofile' %}"
+    </script>
+    {% endif %}
+</body>
+</html> -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile</title>
+    <style>
+        /* Google Font */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap');
+
+        /* Reset Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        /* Page Background */
+        body {
+            background: #f4f4f4;
+            height: 100vh;
+            flex-direction: column;
+        }
+
+        /* Profile Container */
+        .profile-container {
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            width: 400px;
+            text-align: center;
+        }
+
+        h2 {
+            font-family: 'Times New Roman', Times, serif;
+            color: #333;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .profile-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+
+        .profile-table td {
+            font-family: 'Times New Roman', Times, serif;
+            padding: 10px;
+            border-bottom: 1px solid #ddd;
+            text-align: left;
+            font-size: 14px;
+        }
+
+        .profile-table td:first-child {
+            font-weight: bold;
+            color: #2d572c;
+            width: 40%;
+        }
+
+        /* Home Link */
+        .home-link {
+            font-family: 'Times New Roman', Times, serif;
+            display: block;
+            text-decoration: none;
+            color: #2d572c;
+            font-weight: bold;
+            margin-top: 15px;
+        }
+
+        .home-link:hover {
+            text-decoration: underline;
+        }
+        .cont{
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+    </style>
+</head>
+<body>
+
+    {% if msg %}
+    <script>
+        alert("{{ msg }}");
+        window.location = "{% url 'User:myprofile' %}";
+    </script>
+    {% endif %}
+
+    <div class="cont">
+        <div class="profile-container">
+            <h2>My Profile</h2>
+            <table class="profile-table">
+                <tr>
+                    <td>Name</td>
+                    <td>{{ user.user_name }}</td>
+                </tr>
+                <tr>
+                    <td>Email</td>
+                    <td>{{ user.user_email }}</td>
+                </tr>
+                <tr>
+                    <td>Address</td>
+                    <td>{{ user.user_address }}</td>
+                </tr>
+                <tr>
+                    <td>Contact</td>
+                    <td>{{ user.user_contact }}</td>
+                </tr>
+            </table>
+            <a href="{% url 'User:homepage' %}" class="home-link">Back to Home</a>
+        </div>
+    </div>
+
+</body>
+</html>
+{% endblock content %}

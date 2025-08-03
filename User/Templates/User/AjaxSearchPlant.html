@@ -1,0 +1,61 @@
+<div class="plants-container" id="result">
+    {% for i,j in plant %}
+    <div class="plant-card">
+        {% if i.tbl_gallery_set.all %}
+            <div class="plant-gallery">
+                <div class="carousel-container" id="carousel-{{forloop.counter}}">
+                    {% for gallery in i.tbl_gallery_set.all %}
+                        <img src="{{gallery.gallery_file.url}}" alt="{{i.plant_name}}" class="carousel-slide">
+                    {% endfor %}
+                </div>
+                {% if i.tbl_gallery_set.all|length > 1 %}
+                    <button class="carousel-btn prev-btn" onclick="moveSlide('carousel-{{forloop.counter}}', -1)">❮</button>
+                    <button class="carousel-btn next-btn" onclick="moveSlide('carousel-{{forloop.counter}}', 1)">❯</button>
+                {% endif %}
+            </div>
+        {% else %}
+            <div class="plant-image-placeholder">No Image Available</div>
+        {% endif %}
+        
+        <div class="plant-header">
+            <span class="plant-name">{{i.plant_name}}</span>
+            <span class="plant-number">#{{forloop.counter}}</span>
+        </div>
+        
+        <div class="plant-info">
+            <div class="info-item">
+                <span class="info-label">Details:</span>
+                <span class="info-value">{{i.plant_details}}</span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">Category:</span>
+                <span class="info-value">{{i.plant_subcategoryid.category.category_name}}</span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">Subcategory:</span>
+                <span class="info-value">{{i.plant_subcategoryid.subcategory_name}}</span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">Price:</span>
+                <span class="info-value">${{i.plant_price}}</span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">Rating:</span>
+                <span class="rating">
+                    {% for k in ar %}
+                        {% if k <= j %}
+                            <i class="fa-solid fa-star"></i>
+                        {% else %}
+                            <i class="fa-solid fa-star star-light"></i>
+                        {% endif %}
+                    {% endfor %}
+                </span>
+            </div>
+        </div>
+
+        <div class="add-to-cart">
+            <a href="{% url 'User:Addcart' i.id sid %}">Add To Cart</a>
+        </div>
+    </div>
+    {% endfor %}
+</div>

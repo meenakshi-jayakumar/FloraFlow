@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View Plant</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" integrity="sha512-Kc323vGBEqzTmouAECnVceyQqyqdsSiqLQISBL29aUW4U/M7pSPA/gEUZQqv1cwx4OnYxTxve5UMg5GT6L4JJg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #f5f7fa;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            padding: 20px;
+        }
+
+        .search-container {
+            max-width: 1200px;
+            margin: 0 auto 20px auto;
+            padding: 0 20px;
+        }
+
+        .search-box {
+            width: 100%;
+            max-width: 400px; /* Limits width for better layout */
+            padding: 12px 16px;
+            font-size: 1em;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            outline: none;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .search-box:focus {
+            border-color: #2ecc71;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .search-box::placeholder {
+            color: #6c757d;
+            font-style: italic;
+        }
+
+        .plants-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            padding: 20px;
+        }
+
+        .plant-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .plant-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+        }
+
+        .plant-gallery {
+            position: relative;
+            width: 100%;
+            height: 200px;
+            overflow: hidden;
+            border-radius: 8px;
+        }
+
+        .carousel-container {
+            display: flex;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.5s ease;
+        }
+
+        .carousel-slide {
+            min-width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        .carousel-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0, 0, 0, 0.5);
+            color: white;
+            border: none;
+            padding: 8px;
+            cursor: pointer;
+            font-size: 1em;
+            border-radius: 50%;
+        }
+
+        .prev-btn {
+            left: 10px;
+        }
+
+        .next-btn {
+            right: 10px;
+        }
+
+        .carousel-btn:hover {
+            background: rgba(0, 0, 0, 0.8);
+        }
+
+        .plant-image-placeholder {
+            width: 100%;
+            height: 200px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #6c757d;
+            font-style: italic;
+        }
+
+        .plant-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 10px;
+        }
+
+        .plant-name {
+            font-size: 1.2em;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        .plant-number {
+            background: #f8f9fa;
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 0.9em;
+            color: #666;
+        }
+
+        .plant-info {
+            display: grid;
+            gap: 8px;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .info-label {
+            font-weight: 500;
+            color: #495057;
+            min-width: 80px;
+        }
+
+        .info-value {
+            color: #6c757d;
+        }
+
+        .rating {
+            color: #f39c12;
+        }
+
+        .rating .fa-star.star-light {
+            color: #dee2e6;
+        }
+
+        .add-to-cart {
+            margin-top: auto;
+            text-align: center;
+        }
+
+        .add-to-cart a {
+            display: inline-block;
+            padding: 10px 20px;
+            background: #2ecc71;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: background 0.2s ease;
+        }
+
+        .add-to-cart a:hover {
+            background: #27ae60;
+        }
+    </style>
+</head>
+<body>
+    <div class="search-container">
+        <input type="text" name="txt_search" id="txt_search" class="search-box" onkeyup="Search(this.value,'{{sid}}')" placeholder="Search plants...">
+    </div>
+    <div class="plants-container" id="result">
+        {% for i,j in plant %}
+        <div class="plant-card">
+            {% if i.tbl_gallery_set.all %}
+                <div class="plant-gallery">
+                    <div class="carousel-container" id="carousel-{{forloop.counter}}">
+                        {% for gallery in i.tbl_gallery_set.all %}
+                            <img src="{{gallery.gallery_file.url}}" alt="{{i.plant_name}}" class="carousel-slide">
+                        {% endfor %}
+                    </div>
+                    {% if i.tbl_gallery_set.all|length > 1 %}
+                        <button class="carousel-btn prev-btn" onclick="moveSlide('carousel-{{forloop.counter}}', -1)">❮</button>
+                        <button class="carousel-btn next-btn" onclick="moveSlide('carousel-{{forloop.counter}}', 1)">❯</button>
+                    {% endif %}
+                </div>
+            {% else %}
+                <div class="plant-image-placeholder">No Image Available</div>
+            {% endif %}
+            
+            <div class="plant-header">
+                <span class="plant-name">{{i.plant_name}}</span>
+                <span class="plant-number">#{{forloop.counter}}</span>
+            </div>
+            
+            <div class="plant-info">
+                <div class="info-item">
+                    <span class="info-label">Details:</span>
+                    <span class="info-value">{{i.plant_details}}</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Category:</span>
+                    <span class="info-value">{{i.plant_subcategoryid.category.category_name}}</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Subcategory:</span>
+                    <span class="info-value">{{i.plant_subcategoryid.subcategory_name}}</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Price:</span>
+                    <span class="info-value">₹{{i.plant_price}}</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Rating:</span>
+                    <span class="rating">
+                        {% for k in ar %}
+                            {% if k <= j %}
+                                <i class="fa-solid fa-star"></i>
+                            {% else %}
+                                <i class="fa-solid fa-star star-light"></i>
+                            {% endif %}
+                        {% endfor %}
+                    </span>
+                </div>
+            </div>
+
+            <div class="add-to-cart">
+                <a href="{% url 'User:Addcart' i.id sid %}">Add To Cart</a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    {% if msg %}
+    <script>
+        alert("{{msg}}")
+        window.location="{% url 'User:ViewPlant' sid %}"
+    </script>
+    {% endif %}
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script>
+        function Search(plant, sid) {
+            var ur = "{% url 'User:ajaxsearchplant' %}";
+            $.ajax({
+                url: ur,
+                data: { plant: plant, sid: sid },
+                success: function (data) {
+                    $("#result").html(data);
+                }
+            });
+        }
+
+        function moveSlide(carouselId, direction) {
+            const carousel = document.getElementById(carouselId);
+            const slides = carousel.querySelectorAll('.carousel-slide');
+            let currentIndex = parseInt(carousel.dataset.index || 0);
+            const totalSlides = slides.length;
+
+            currentIndex += direction;
+
+            if (currentIndex < 0) {
+                currentIndex = totalSlides - 1;
+            } else if (currentIndex >= totalSlides) {
+                currentIndex = 0;
+            }
+
+            const offset = -currentIndex * 100;
+            carousel.style.transform = `translateX(${offset}%)`;
+            carousel.dataset.index = currentIndex;
+        }
+
+        // Initialize all carousels
+        document.querySelectorAll('.carousel-container').forEach(carousel => {
+            carousel.dataset.index = 0;
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,226 @@
+{% extends 'Seller/Head.html' %}
+{% block content %}
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <a href="{% url 'Seller:homepage'%}">Home</a>
+    <form action="" method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        <table border="2" align="center">
+            <tr>
+                <td><b>File</b></td>
+                <td><input required type="file" name="txtfile" id=""></td>
+            </tr>
+            <tr>
+                <td align="center" colspan="2">
+                    <input type="submit" value="Submit">
+                </td>
+            </tr>
+        </table>
+    </form>
+    <br></br>
+    <table border="2" align="center">
+        <tr>
+            <td><b>Sl No.</b></td>
+            <td><b>Gallery</b></td>
+            <td><b>Action</b></td>
+        </tr>
+        {% for i in gallery %}
+        <tr>
+            <td>{{forloop.counter}}</td>
+            <td><img src="{{i.gallery_file.url}}" width="150" height="150" alt=""></td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html> -->
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery Management</title>
+    <style>
+        /* Reset Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+
+        /* Page Background */
+        body {
+            background: #f4f4f4;
+            flex-direction: column;
+            padding: 20px;
+        }
+
+        /* Form Container */
+        .form-container {
+            background: #ffffff;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            width: 400px;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        h2 {
+            color: #333;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .input-group {
+            text-align: left;
+            margin-bottom: 15px;
+        }
+
+        .input-group label {
+            display: block;
+            font-size: 14px;
+            font-weight: bold;
+            color: #555;
+            margin-bottom: 5px;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 14px;
+            outline: none;
+            transition: 0.3s ease-in-out;
+        }
+
+        .input-group input:focus {
+            border-color: #007BFF;
+            box-shadow: 0 0 5px rgba(0, 123, 255, 0.2);
+        }
+
+        /* Submit Button */
+        .submit-btn {
+            background: #2d572c;
+            color: white;
+            border: none;
+            padding: 12px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 5px;
+            width: 100%;
+            transition: 0.3s ease;
+        }
+
+        .submit-btn:hover {
+            background: #234d22;
+        }
+
+        /* Table Styles */
+        .table-container {
+            width: 90%;
+            background: #ffffff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        table, th, td {
+            border: 1px solid #ccc;
+        }
+
+        th, td {
+            padding: 10px;
+            text-align: center;
+        }
+
+        th {
+            background: #2d572c;
+            color: white;
+        }
+
+        /* Gallery Images */
+        .gallery-img {
+            width: 150px;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 5px;
+            transition: 0.3s ease-in-out;
+        }
+
+        .gallery-img:hover {
+            transform: scale(1.05);
+        }
+
+        /* Home Link */
+        .home-link {
+            display: block;
+            margin-bottom: 20px;
+            text-decoration: none;
+            color: #2d572c;
+            font-weight: bold;
+        }
+
+        .home-link:hover {
+            text-decoration: underline;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    
+
+    <div class="form-container">
+        <h2>Upload Gallery Image</h2>
+        <form action="" method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            <div class="input-group">
+                <label for="txtfile">Select File</label>
+                <input type="file" id="txtfile" name="txtfile" required>
+            </div>
+
+            <button type="submit" class="submit-btn">Upload</button>
+        </form>
+    </div>
+
+    <div class="table-container">
+        <h2>Gallery</h2>
+        <table>
+            <tr>
+                <th>Sl No.</th>
+                <th>Image</th>
+            </tr>
+            {% for i in gallery %}
+            <tr>
+                <td>{{forloop.counter}}</td>
+                <td><img src="{{i.gallery_file.url}}" class="gallery-img" alt="Gallery Image"></td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+
+</body>
+
+</html>
+{% endblock content %}

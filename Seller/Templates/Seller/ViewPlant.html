@@ -1,0 +1,35 @@
+{% extends 'Seller/Head.html' %}
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View Plant</title>
+</head>
+<body>
+    <table border="2">
+        <tr>
+            <td><b>Sl No.</b></td>
+            <td><b>Plant Name</b></td>
+            <td><b>Price</b></td>
+            <td><b>Details</b></td>
+        </tr>
+        {% for i in cart %}
+            <tr>
+                <td>{{forloop.counter}}</td>
+                <td>{{i.plant.plant_name}}</td>
+                <td>{{i.plant.plant_price}}</td>
+                <td>{{i.plant.plant_details}}</td>
+            </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>
+{% if msg %}
+<script>
+    alert("{{msg}}")
+    window.location="{% url 'Seller:ViewPlant' sid %}"
+</script>
+{% endif %}
+{% endblock content %}
